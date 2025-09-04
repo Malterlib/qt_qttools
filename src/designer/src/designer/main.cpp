@@ -6,10 +6,31 @@
 #include <QtCore/qlibraryinfo.h>
 #include <QtCore/qdir.h>
 
+#include <stdlib.h>
+
+#ifdef DMalterlibQtFeatures
+#include <Mib/Core/Core>
+#include <AOCC/AOLocalizationUtil.h>
+
+NTranslate::CLocalizationEnvironment g_LocalizationEnv;
+extern char const *gc_ProjectName;
+#endif
+
 QT_USE_NAMESPACE
 
 int main(int argc, char *argv[])
 {
+#ifdef DMalterlibQtFeatures
+    g_LocalizationEnv.f_LoadExternal
+        (
+            NFile::CFile::fs_GetPath(CStr(DMibPFile)) + "../../../../../../../.."
+            , gc_ProjectName
+            , nullptr
+            , false
+            , false
+        )
+    ;
+#endif
     // required for QWebEngineView
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
 

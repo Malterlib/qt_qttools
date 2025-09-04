@@ -14,6 +14,12 @@
 
 #include <optional>
 
+#ifdef DMalterlibQtFeatures
+#include <Mib/Core/Core>
+#include <AOCC/AOLocalizationUtil.h>
+#include <AOQT/Interop/AOQT_System.h>
+#endif
+
 QT_BEGIN_NAMESPACE
 
 #define qDesigner \
@@ -79,6 +85,13 @@ private:
 
     QString m_initializationErrors;
     QString m_lastErrorMessage;
+
+#ifdef DMalterlibQtFeatures
+    TCUniquePointer<NAOQT::CSystem> m_pSystem;
+
+    QTranslator *m_pTranslator;
+    NTranslate::CCollation mp_Collation;
+#endif
 };
 
 QT_END_NAMESPACE
